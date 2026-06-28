@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>投資詐欺 見破りチャレンジ｜あなたは見抜ける？</title>
+<meta name="description" content="リアルな勧誘文句は本物？それとも詐欺の手口？1問ずつ「あやしい/だいじょうぶ」を当てるゲーム。あなたの“見破り力”が分かります。">
+<style>
+  :root{
+    --bg:#f6f0e4;
+    --card:#ffffff;
+    --ink:#4a4031;
+    --ink-soft:#8f8068;
+    --ink-mute:#b6a78f;
+    --line:#ece1cf;
+    --line-soft:#f4ece0;
+    --shadow-sm:0 2px 10px rgba(120,95,55,.06);
+    --shadow:0 8px 26px rgba(120,95,55,.10);
+    --shadow-lg:0 22px 50px rgba(120,95,55,.18);
+    --radius:22px;
+    --gold:#c2a06a;   --gold-deep:#a8854a;  --gold-bg:#f3ead4;
+    --safe:#8aa86a;   --safe-deep:#6f8d52;  --safe-bg:#eef2df;
+    --risk:#c8775a;   --risk-deep:#ad5e43;  --risk-bg:#f5e3d8;
+    --warn:#d99a45;   --warn-bg:#f8edd5;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI","Segoe UI",Meiryo,sans-serif;
+    background:
+      radial-gradient(1100px 480px at 100% -10%, #f3e7ca 0%, transparent 56%),
+      radial-gradient(880px 420px at -8% 0%, #efe3c8 0%, transparent 52%),
+      var(--bg);
+    color:var(--ink);line-height:1.75;-webkit-font-smoothing:antialiased;padding:0 0 44px;
+  }
+  .wrap{max-width:620px;margin:0 auto;padding:0 18px}
+  .hide{display:none!important}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .fade{animation:fade .4s ease both}
+  .fade.d1{animation-delay:.08s}
+
+  /* ---------- ヘッダー ---------- */
+  header{padding:32px 18px 2px;text-align:center}
+  .logo{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:12px;letter-spacing:.1em;
+    color:var(--ink-soft);background:#fff;border:1px solid var(--line);padding:8px 16px;border-radius:999px;box-shadow:var(--shadow-sm)}
+  .logo .dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#d8b87a)}
+  h1{font-size:clamp(25px,6.6vw,35px);line-height:1.32;margin:18px 0 10px;font-weight:800}
+  h1 .pre{display:block;font-size:.5em;color:var(--ink-soft);font-weight:800;letter-spacing:.1em;margin-bottom:5px}
+  h1 .accent{background:linear-gradient(115deg,var(--gold-deep),#d8b87a);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{color:var(--ink-soft);font-size:15px;margin:0 auto;max-width:430px}
+
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 22px;margin-top:20px}
+
+  /* ---------- イントロ ---------- */
+  .how{display:flex;gap:13px;align-items:flex-start;margin:0 0 16px}
+  .how:last-of-type{margin-bottom:2px}
+  .how .ic{flex:0 0 auto;width:40px;height:40px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:19px}
+  .how:nth-child(1) .ic{background:var(--gold-bg)}
+  .how:nth-child(2) .ic{background:var(--risk-bg)}
+  .how:nth-child(3) .ic{background:var(--safe-bg)}
+  .how .bd{font-size:14.5px}
+  .how .bd b{display:block;color:var(--ink);font-size:15px;margin-bottom:1px}
+  .how .bd span{color:var(--ink-soft)}
+  .note{font-size:13.5px;color:var(--ink);background:linear-gradient(180deg,#f7efdc,#f4ecd8);
+    border:1px solid var(--line);border-left:4px solid var(--risk);border-radius:14px;padding:14px 16px;margin-top:18px}
+
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;cursor:pointer;
+    font-weight:800;font-size:16px;color:#fff;background:linear-gradient(120deg,var(--gold),#d8b87a);
+    padding:17px;border-radius:16px;box-shadow:0 12px 26px rgba(168,133,74,.3);
+    transition:transform .14s,filter .14s;letter-spacing:.02em;margin-top:20px;text-decoration:none}
+  .btn:active{transform:scale(.985);filter:brightness(.98)}
+  .btn.ghost{background:#fff;color:var(--gold-deep);border:1.6px solid #e3d2a8;box-shadow:var(--shadow-sm)}
+  .foot{text-align:center;font-size:12px;color:var(--ink-mute);margin-top:18px;letter-spacing:.04em}
+
+  /* ---------- イントロ（やさしい・かわいい） ---------- */
+  .brandrow{text-align:center;padding:30px 0 2px}
+  .intro-soft{text-align:center}
+  .mascot{position:relative;width:176px;margin:12px auto 0}
+  .mascot svg{width:100%;height:auto;display:block;animation:floaty 3.4s ease-in-out infinite}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  .mascot .spark{position:absolute;font-size:19px;animation:twinkle 2.4s ease-in-out infinite}
+  .mascot .s1{top:2px;left:4px}
+  .mascot .s2{top:30px;right:-2px;animation-delay:.9s}
+  @keyframes twinkle{0%,100%{transform:scale(.85);opacity:.45}50%{transform:scale(1.2);opacity:1}}
+  .soft-title{font-size:clamp(26px,7.2vw,35px);font-weight:800;line-height:1.38;margin:30px 0 10px;color:var(--ink)}
+  .soft-title .u{background:linear-gradient(transparent 62%, #fbe1bd 62%);padding:0 3px;border-radius:2px}
+  .soft-sub{font-size:14.5px;color:var(--ink-soft);margin:0 auto;max-width:332px;line-height:1.72}
+  .soft-chips{display:flex;gap:9px;justify-content:center;margin:17px 0 0;flex-wrap:wrap}
+  .soft-chips span{background:#fff;border:1px solid var(--line);color:var(--ink-soft);font-weight:800;font-size:12.5px;padding:8px 15px;border-radius:999px;box-shadow:var(--shadow-sm)}
+  .byme-soft{display:flex;gap:11px;align-items:center;text-align:left;max-width:420px;margin:20px auto 0;
+    background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:14px 16px;box-shadow:var(--shadow-sm)}
+  .byme-soft .av{flex:0 0 auto;width:44px;height:44px;border-radius:50%;overflow:hidden;background:var(--gold-bg);border:1.5px solid #ead6ac;
+    color:var(--gold-deep);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800}
+  .byme-soft .av img{width:100%;height:100%;object-fit:cover;object-position:center 14%;display:block}
+  .byme-soft p{margin:0;font-size:13px;color:var(--ink);line-height:1.7}
+  .byme-soft p b{color:var(--risk-deep)}
+  .soft-btn{border-radius:999px!important;max-width:420px;margin:22px auto 6px!important}
+
+  /* ---------- ゲーム：進捗 ---------- */
+  .topbar{position:sticky;top:0;z-index:20;background:linear-gradient(var(--bg),var(--bg) 70%,transparent);padding:16px 18px 12px}
+  .topbar .inner{max-width:620px;margin:0 auto}
+  .pmeta{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--ink-soft);margin-bottom:8px;font-weight:700}
+  .pmeta b{color:var(--gold-deep);font-size:14px}
+  .pmeta .sc{color:var(--safe-deep)}
+  .pbar{height:9px;background:#ece1cd;border-radius:999px;overflow:hidden}
+  .pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#d8b87a);border-radius:999px;transition:width .35s ease}
+
+  /* ---------- ゲーム：出題カード ---------- */
+  .stage{margin-top:10px}
+  .pitch{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;
+    box-shadow:var(--shadow);padding:24px 22px 22px;margin-top:8px}
+  .pitch .lab{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:var(--ink-soft);
+    letter-spacing:.04em;background:var(--gold-bg);padding:6px 13px;border-radius:999px;margin-bottom:14px}
+  .pitch .say{display:flex;gap:12px;align-items:flex-start}
+  .pitch .av{flex:0 0 auto;width:42px;height:42px;border-radius:50%;background:var(--gold-bg);display:flex;
+    align-items:center;justify-content:center;font-size:21px}
+  .pitch .qt{flex:1;font-size:17.5px;font-weight:700;line-height:1.65;color:var(--ink)}
+  .pitch .qt::before{content:"“";color:var(--gold);font-weight:800;margin-right:1px}
+  .pitch .qt::after{content:"”";color:var(--gold);font-weight:800;margin-left:1px}
+
+  /* ---------- ゲーム：選択肢 ---------- */
+  .choices{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:16px}
+  .ch{border:2px solid var(--line);background:#fff;border-radius:16px;padding:16px 10px;cursor:pointer;
+    font-weight:800;font-size:15.5px;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:6px;
+    box-shadow:var(--shadow-sm);transition:transform .12s,border-color .15s,background .15s}
+  .ch .em{font-size:24px;line-height:1}
+  .ch:active{transform:scale(.97)}
+  .ch.risk:hover{border-color:var(--risk)}
+  .ch.safe:hover{border-color:var(--safe)}
+  .ch[disabled]{cursor:default;opacity:.55}
+  .ch.is-correct{border-color:var(--safe);background:var(--safe-bg);opacity:1}
+  .ch.is-wrong{border-color:var(--risk);background:var(--risk-bg);opacity:1}
+
+  /* ---------- ゲーム：解説リビール ---------- */
+  .reveal{margin-top:14px;border-radius:18px;padding:18px 18px 16px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+  .reveal.ok{border-left:5px solid var(--safe)}
+  .reveal.ng{border-left:5px solid var(--risk)}
+  .verdict{display:flex;align-items:center;gap:9px;font-weight:800;font-size:18px;margin-bottom:3px}
+  .reveal.ok .verdict{color:var(--safe-deep)}
+  .reveal.ng .verdict{color:var(--risk-deep)}
+  .ans{font-size:13.5px;font-weight:800;color:var(--ink);margin-bottom:8px}
+  .ans .tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;margin-left:4px}
+  .ans .tag.r{background:var(--risk-bg);color:var(--risk-deep)}
+  .ans .tag.s{background:var(--safe-bg);color:var(--safe-deep)}
+  .why{font-size:14px;color:var(--ink);line-height:1.72}
+  .why .hl{font-weight:800;color:var(--gold-deep)}
+  .reveal .btn{margin-top:16px}
+
+  /* ---------- 結果 ---------- */
+  .score-wrap{text-align:center;padding:4px 0 2px}
+  .score-num{font-size:60px;font-weight:800;line-height:1;letter-spacing:-.02em}
+  .score-sub{font-size:13px;color:var(--ink-soft);font-weight:700;margin-top:6px}
+  .rank{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:19px;padding:10px 22px;border-radius:999px;margin:14px 0 4px}
+  .dots{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:8px 0 2px}
+  .dots i{width:15px;height:15px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:10px;color:#fff;font-weight:900}
+  .dots i.o{background:var(--safe)}
+  .dots i.x{background:var(--risk)}
+  .rmsg{font-size:14.5px;color:var(--ink);text-align:left;margin-top:14px;line-height:1.78}
+
+  .cha{font-size:13.8px;color:var(--ink);background:linear-gradient(180deg,#f7efdc,#f4ecd8);
+    border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:14px;padding:15px 16px;line-height:1.78}
+  .cha b{color:var(--risk-deep)}
+
+  /* Voicy */
+  .vc-h{font-weight:800;font-size:15.5px;margin-bottom:5px;display:flex;align-items:center;gap:7px}
+  .vc-note{font-size:13px;color:var(--ink-soft);margin-bottom:14px;line-height:1.75}
+  @keyframes vcFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  @keyframes vcGlow{0%,100%{box-shadow:0 12px 26px rgba(168,133,74,.36)}50%{box-shadow:0 22px 48px rgba(168,133,74,.6)}}
+  @keyframes vcPulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.6)}70%{box-shadow:0 0 0 15px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+  @keyframes vcShine{0%{left:-70%}55%,100%{left:140%}}
+  .vc-ep{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;text-decoration:none;color:#fff;
+    background:linear-gradient(120deg,var(--gold),#d8b87a);border:0;border-radius:18px;padding:18px 17px;
+    transition:transform .15s;animation:vcFloat 2.8s ease-in-out infinite, vcGlow 2.8s ease-in-out infinite}
+  .vc-ep::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;pointer-events:none;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-18deg);animation:vcShine 3.6s ease-in-out infinite}
+  .vc-ep:hover{animation-play-state:paused;transform:translateY(-4px)}
+  .vc-ic{flex:0 0 auto;width:50px;height:50px;border-radius:50%;background:#fff;color:var(--gold-deep);display:flex;
+    align-items:center;justify-content:center;font-size:19px;padding-left:3px;box-shadow:0 4px 12px rgba(0,0,0,.18);animation:vcPulse 2s ease-out infinite}
+  .vc-tx{flex:1;line-height:1.42}
+  .vc-tx b{display:block;font-size:14.5px;font-weight:800;color:#fff}
+  .vc-tx span{font-size:11.5px;color:rgba(255,255,255,.88)}
+  .vc-arr{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;color:var(--gold-deep);background:#fff;
+    font-weight:800;font-size:13px;padding:9px 15px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.16)}
+  .disc{font-size:11px;color:var(--ink-mute);text-align:center;margin-top:22px;line-height:1.7}
+</style>
+</head>
+<body>
+
+<!-- ===== イントロ ===== -->
+<section id="intro">
+  <div class="wrap intro-soft">
+    <div class="brandrow"><span class="logo"><span class="dot"></span>Money Rise</span></div>
+    <div class="soft-title fade">この話、<span class="u">見抜けるかな？</span></div>
+    <p class="soft-sub fade">あやしい投資の話を見て、<br>「あやしい / だいじょうぶ」を当てる、かんたんゲームだよ☺️</p>
+    <div class="soft-chips fade d1"><span>🎯 全10問</span><span>⏱️ 約1分</span></div>
+    <div class="byme-soft fade d1">
+      <span class="av"><img src="character.png" alt="ちはるた" onerror="this.remove();this.parentElement.textContent='ち'"></span>
+      <p>実は僕も20代前半の時、<b>300万円</b>だまし取られたんです…。だからこそ、あなたには“気づける目”を持ってほしくて作りました🌱</p>
+    </div>
+    <button class="btn soft-btn" onclick="start()">やってみる →</button>
+    <p class="foot">©Money Rise</p>
+  </div>
+</section>
+
+<!-- ===== ゲーム ===== -->
+<section id="game" class="hide">
+  <div class="topbar">
+    <div class="inner">
+      <div class="pmeta"><span>見破りチャレンジ</span><span>Q <b id="qnow">1</b> / 10　|　<span class="sc">正解 <b id="scNow" style="color:var(--safe-deep)">0</b></span></span></div>
+      <div class="pbar"><i id="pbar"></i></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="stage" id="stage"></div>
+  </div>
+</section>
+
+<!-- ===== 結果 ===== -->
+<section id="result" class="hide">
+  <div class="wrap">
+    <div class="panel fade">
+      <div class="score-wrap">
+        <div class="score-num" id="scoreNum">0%</div>
+        <div class="score-sub" id="scoreSub">10問中 0問 正解</div>
+        <div class="dots" id="dots"></div>
+        <div class="rank" id="rank">　</div>
+      </div>
+      <p class="rmsg" id="rmsg"></p>
+    </div>
+
+    <div class="panel fade d1">
+      <div class="cha">💬 実は僕も、過去に<b>300万円</b>をだまし取られました。当時は「自分は大丈夫」と思っていたんです。<br>だからこそ言えます——<b>手口を“知っている”こと</b>が、いちばんの防御になります🛡️</div>
+    </div>
+
+    <div class="panel fade d1">
+      <div class="vc-h">🎧 “だまされない力”を高める放送</div>
+      <div class="vc-note">ちはるたは「Voicy」でラジオを配信しています📻<br>守りを固めるヒントを、ながら聴きでどうぞ☺️</div>
+      <a class="vc-ep" id="voicyLink" href="#" target="_blank" rel="noopener">
+        <div class="vc-ic">▶</div>
+        <div class="vc-tx"><b id="voicyTitle"></b><span>Voicy・ちはるたラジオ</span></div>
+        <div class="vc-arr">聴く →</div>
+      </a>
+    </div>
+
+    <button class="btn ghost" onclick="restart()" style="margin-top:16px">もう一度チャレンジ</button>
+    <p class="disc">本チャレンジは詐欺被害を防ぐための教育目的であり、特定の商品・個人・団体を詐欺と断定するものではありません。少しでも不安なときは、金融庁や消費生活センター（消費者ホットライン☎188）にご相談ください。</p>
+    <p class="foot">©Money Rise</p>
+  </div>
+</section>
+
+<script>
+/* ====== 出題（本物＝だいじょうぶ / 手口＝あやしい を混ぜる） ====== */
+const ALL_QUESTIONS = [
+  { pitch:"元本保証で、月利5％。絶対に損はさせません", scam:true,
+    why:"<span class='hl'>「元本保証」と「高利回り」は両立しません。</span>保証できるのは預金や国債などごく低い利回りだけ。投資詐欺で最も多い殺し文句です。" },
+  { pitch:"金融庁に登録された証券会社で、NISA口座を作って投資信託を毎月コツコツ積み立てている", scam:false,
+    why:"<span class='hl'>登録業者×公的制度×長期分散</span>。これは健全な投資のお手本です（手数料の確認だけはしておきましょう）。" },
+  { pitch:"SNSで知り合った“投資家”が、特別にあなたへ未公開株を回してくれるという", scam:true,
+    why:"本物の未公開株が、SNSで知り合った個人に回ってくることはまずありません。<span class='hl'>SNS＋未公開株＋特別</span>は典型的な詐欺の入口です。" },
+  { pitch:"広告に有名な経済評論家の写真が載っていて「私も推奨」と書いてあった", scam:true,
+    why:"<span class='hl'>著名人の写真・名前の無断使用（なりすまし広告）</span>は定番手口。本人はまったく関与していないことがほとんどです。" },
+  { pitch:"利益を出金したいと伝えたら「先に税金を振り込めば出金できます」と言われた", scam:true,
+    why:"<span class='hl'>出金の前にお金を払わせる</span>のは、取って終わりの典型手口。正規の業者が出金のために先に振込を求めることはありません。" },
+  { pitch:"銀行の窓口で、リスクの説明を受けたうえで投資信託を契約した", scam:false,
+    why:"正規金融機関での、<span class='hl'>説明を受けた契約</span>は詐欺ではありません（コストや本当に必要かは、別途じっくり検討を）。" },
+  { pitch:"「今だけ」「あなただけ」「あと3名で締切」と即決をせかされた", scam:true,
+    why:"<span class='hl'>考える時間を奪って焦らせる</span>のは常套手段。本当に良い話なら、急かす必要はありません。一晩おくのが鉄則です。" },
+  { pitch:"招待されたLINEグループに、毎日“今日の利益”のスクショが次々と流れてくる", scam:true,
+    why:"華やかな利益自慢で信用させる<span class='hl'>劇場型の演出</span>。スクショや取引画面は、いくらでも作れます。" },
+  { pitch:"保有している株式の配当金を、証券口座を通じて受け取った", scam:false,
+    why:"証券口座を通じた配当の受け取りは、<span class='hl'>ごく正常な仕組み</span>。まったくあやしくありません。" },
+  { pitch:"「USDT（暗号資産）で送ってくれれば、海外の高利回り案件で運用します」", scam:true,
+    why:"暗号資産の送金は足がつきにくく、取り戻すのが困難。<span class='hl'>海外・高利回り・暗号資産で送金</span>は、詐欺の三点セットです。" },
+  { pitch:"友達を紹介するほど報酬が増える“投資コミュニティ”に誘われた", scam:true,
+    why:"新しい人の出資金を配当に回す<span class='hl'>ポンジ・スキーム（紹介報酬型）</span>の典型。自転車操業なので、いつか必ず破綻します。" },
+  { pitch:"「AIが自動で売買、勝率99％」の必勝ツールを30万円で売っている", scam:true,
+    why:"<span class='hl'>「必ず勝てる」ツールは存在しません。</span>高額なツールや情報商材を売ること自体が目的、というケースがほとんどです。" },
+  { pitch:"過去の投資被害を“取り戻せます”と業者から連絡が来た（先に手数料が必要）", scam:true,
+    why:"被害者をさらに狙う<span class='hl'>二次被害（取り戻し詐欺）</span>。お金を払っても回収できず、被害が広がるだけ。必ず公的窓口へ相談を。" },
+  { pitch:"iDeCoで毎月一定額を積み立て、所得控除を受けながら老後資金を準備している", scam:false,
+    why:"国の制度を使った<span class='hl'>税制優遇つきのコツコツ投資</span>。老後資金づくりの王道で、まったく問題ありません。" },
+  { pitch:"銀行や証券会社で、仕組みを理解したうえで個人向け国債を買った", scam:false,
+    why:"国にお金を貸す<span class='hl'>安全性の高い正規の商品</span>。元本割れもしにくく、堅実な選択肢のひとつです。" },
+];
+
+const VOICY = [
+  { title:"悪質な情報に惑わされないための極意",     url:"https://voicy.jp/channel/972814/7931783" },
+  { title:"お金を増やす人が持つ最強の防衛資産とは", url:"https://voicy.jp/channel/972814/7612779" },
+];
+
+const RANKS = [
+  { min:9, color:"var(--safe-deep)", bg:"var(--safe-bg)", icon:"🛡️", name:"詐欺見破りマスター",
+    msg:"お見事です！あやしい話を冷静に見抜ける、しっかりした目を持っていますね👏<br>その力があれば、大切なお金を守れます。あとは油断せず、知識をアップデートし続けるだけ。完璧を目指していきましょう☺️" },
+  { min:6, color:"var(--gold-deep)", bg:"var(--gold-bg)", icon:"🧐", name:"まずまずの見破り力",
+    msg:"いい線です！あと少し手口を知れば、詐欺はほとんど防げます💡<br>間違えた問題こそ、これからのあなたの“武器”。詐欺はパターンなので、知るほど引っかからなくなりますよ。" },
+  { min:3, color:"var(--warn)", bg:"var(--warn-bg)", icon:"⚠️", name:"もう一歩ゾーン",
+    msg:"ちょっとヒヤッとしたかも🥺 でも、ここで気づけたのが何より大事です。<br>あなたが悪いんじゃありません。手口が巧妙なだけ。パターンを知れば、知るほど守れます。一緒に固めていきましょう。" },
+  { min:0, color:"var(--risk-deep)", bg:"var(--risk-bg)", icon:"🚨", name:"今こそ知識を",
+    msg:"大丈夫、ここで知れて本当に良かったです😢 誰だって最初は見抜けません。<br>僕も300万円だまされました。だからこそ言えます——“知る”だけで未来は変えられます。ここから一緒に、守りを固めましょう🛡️" },
+];
+
+let i=0, score=0, answered=false;
+let results=[]; // true/false per question
+let quiz=[];    // 今回の出題（全15問から10問をランダム抽選）
+
+function pickQuiz(){
+  const a=[...ALL_QUESTIONS];
+  for(let k=a.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [a[k],a[j]]=[a[j],a[k]]; }
+  return a.slice(0,10);
+}
+
+function start(){
+  i=0; score=0; results=[]; answered=false;
+  quiz=pickQuiz();
+  document.getElementById('intro').classList.add('hide');
+  document.getElementById('result').classList.add('hide');
+  document.getElementById('game').classList.remove('hide');
+  document.getElementById('scNow').textContent=0;
+  render();
+  window.scrollTo(0,0);
+}
+
+function render(){
+  answered=false;
+  const q=quiz[i];
+  document.getElementById('qnow').textContent = i+1;
+  document.getElementById('pbar').style.width = (i/quiz.length*100)+"%";
+  const stage=document.getElementById('stage');
+  stage.innerHTML = `
+    <div class="pitch fade">
+      <span class="lab">🗣️ こんな話、どう思う？</span>
+      <div class="say">
+        <div class="av">💬</div>
+        <div class="qt">${q.pitch}</div>
+      </div>
+    </div>
+    <div class="choices">
+      <button class="ch risk" id="chRisk" onclick="answer(true)"><span class="em">🚩</span>あやしい</button>
+      <button class="ch safe" id="chSafe" onclick="answer(false)"><span class="em">✅</span>だいじょうぶ</button>
+    </div>
+    <div id="revealHost"></div>`;
+}
+
+function answer(choiceScam){
+  if(answered) return;
+  answered=true;
+  const q=quiz[i];
+  const correct = (choiceScam===q.scam);
+  results.push(correct);
+  if(correct){ score++; document.getElementById('scNow').textContent=score; }
+
+  const chRisk=document.getElementById('chRisk');
+  const chSafe=document.getElementById('chSafe');
+  chRisk.disabled=true; chSafe.disabled=true;
+  // 正解の選択肢を緑、ユーザーが押した不正解を赤
+  const correctBtn = q.scam ? chRisk : chSafe;
+  correctBtn.classList.add('is-correct');
+  if(!correct){ (choiceScam?chRisk:chSafe).classList.add('is-wrong'); }
+
+  const ansTag = q.scam
+    ? `正解：<span class="tag r">🚩 あやしい話（詐欺の手口）</span>`
+    : `正解：<span class="tag s">✅ だいじょうぶ（健全）</span>`;
+  const isLast = (i === quiz.length-1);
+  document.getElementById('revealHost').innerHTML = `
+    <div class="reveal ${correct?'ok':'ng'} fade">
+      <div class="verdict">${correct?'⭕ 正解！':'❌ おしい！'}</div>
+      <div class="ans">${ansTag}</div>
+      <div class="why">${q.why}</div>
+      <button class="btn" onclick="next()">${isLast?'結果を見る →':'次の問題へ →'}</button>
+    </div>`;
+  document.getElementById('pbar').style.width = ((i+1)/quiz.length*100)+"%";
+}
+
+function next(){
+  i++;
+  if(i>=quiz.length){ showResult(); }
+  else { render(); window.scrollTo(0,0); }
+}
+
+function showResult(){
+  document.getElementById('game').classList.add('hide');
+  document.getElementById('result').classList.remove('hide');
+  window.scrollTo(0,0);
+
+  const pct = Math.round(score/quiz.length*100);
+  const rank = RANKS.find(r=>score>=r.min);
+
+  // カウントアップ
+  const numEl=document.getElementById('scoreNum');
+  let cur=0; numEl.textContent="0%";
+  const tick=setInterval(()=>{ cur+=2; if(cur>=pct){cur=pct;clearInterval(tick);} numEl.textContent=cur+"%"; }, 18);
+  numEl.style.color=rank.color;
+  document.getElementById('scoreSub').textContent = `${quiz.length}問中 ${score}問 正解`;
+
+  // ドット（○×）
+  document.getElementById('dots').innerHTML =
+    results.map(r=>`<i class="${r?'o':'x'}">${r?'○':'×'}</i>`).join('');
+
+  // ランク
+  const rk=document.getElementById('rank');
+  rk.innerHTML=`<span>${rank.icon}</span>${rank.name}`;
+  rk.style.background=rank.bg; rk.style.color=rank.color;
+  document.getElementById('rmsg').innerHTML=rank.msg;
+
+  // Voicy
+  const ep=VOICY[Math.floor(Math.random()*VOICY.length)];
+  document.getElementById('voicyTitle').textContent=ep.title;
+  document.getElementById('voicyLink').href=ep.url;
+}
+
+function restart(){
+  document.getElementById('result').classList.add('hide');
+  document.getElementById('game').classList.add('hide');
+  document.getElementById('intro').classList.remove('hide');
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
